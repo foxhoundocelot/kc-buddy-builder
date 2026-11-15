@@ -1,0 +1,20 @@
+# First run through the app: build from the project folder, flash every board, then a WILD soak
+!project C:\Users\user\Documents\KC battle buddy\KC_BattleBuddies_Unified
+!log all
+!wait 5
+!mark APP FLASH
+!flash COM9 watch_amoled
+!flash COM10 handheld_waveshare
+!flash COM6 lil_boom
+!flash COM3 gamma_game
+!wait 40
+!log all
+!mark APP WILD
+COM6: stance wild
+COM10: cmd stance wild
+COM9: cmd stance wild
+!wait 10
+COM6: status
+!wait 900
+!qa since APP WILD
+!mark APP WILD DONE
